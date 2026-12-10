@@ -9,6 +9,8 @@ const INITIAL_STATE = {
   data: {},
   draftData: {},
   draftCreatedAt: null,
+  // whether the draft has been fetched (there may be none)
+  draftLoaded: false,
   allowDraftLoad: true
 }
 
@@ -112,17 +114,19 @@ const weekReviewReducer = (state = INITIAL_STATE, action) => {
         return {
           ...state,
           draftData: {},
-          draftCreatedAt: null
+          draftCreatedAt: null,
+          draftLoaded: true
         }
       }
       return {
         ...state,
         draftData: action.response.data,
         draftCreatedAt: action.response.updatedAt,
+        draftLoaded: true,
         checks: state.allowDraftLoad ? action.response.data.checks : state.checks
       }
     case 'WEEKDRAFTS_GET_ONE_FAILURE':
-      return state
+      return { ...state, draftLoaded: true }
     default:
       return state
   }

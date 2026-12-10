@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useLayoutEffect } from 'react'
 import PropTypes from 'prop-types'
 import { withRouter } from 'react-router'
 import { Button, Form, Input, Grid, Icon, Label, Loader, Message, Modal } from 'semantic-ui-react'
@@ -94,7 +94,9 @@ export const ReviewStudent = props => {
     }
   }, [])
 
-  useEffect(() => {
+  // the checks are kept in this browser before the toggled check is even shown, so that a reload right
+  // after it (e.g. because the login expired) does not lose it
+  useLayoutEffect(() => {
     if (allowChecksCopy && props.weekReview.checks !== null) {
       const d = { ...props.weekReview.checks }
       pstate.checks = d
@@ -410,9 +412,10 @@ export const ReviewStudent = props => {
       pstate.basedOn = savedVersion
       pstate.draftBasedOn = draftVersion
       setLoadedWeekData(true)
-    } else {
-      // no saved review nor draft yet: the checks kept in this browser, e.g. after the page was reloaded
-      // because the login had expired, are restored like the texts (the form shows those directly)
+    } else if (props.weekReview.draftLoaded) {
+      // no saved review nor draft yet (the draft may still be on its way: wait for it): the checks kept in
+      // this browser, e.g. after the page was reloaded because the login had expired, are restored like
+      // the texts (the form shows those directly)
       if (pstate.checks) {
         props.restoreChecks(props.ownProps.studentInstance, pstate.checks)
       }

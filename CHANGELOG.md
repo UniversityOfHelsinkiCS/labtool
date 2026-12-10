@@ -9,8 +9,10 @@ why. Bugs that tests found but that are not fixed yet are listed under "Known bu
 - **Unsaved checklist checks of a week review survive a page reload.** When the login expired and the
   page was reloaded (e.g. on saving the review or a draft), the texts typed in the form were kept but the
   checks were lost, if the week had no saved review nor draft yet: the checks kept in the browser were
-  restored only together with a saved review or draft. They are now restored also without one. Code
-  reviews already kept their checks (#1145).
+  restored only together with a saved review or draft. They are now restored also without one, once
+  the page knows that there is no draft either (restoring them before the draft had arrived kept the
+  draft from loading, which the e2e tests caught before release). A toggled check is also kept in the
+  browser already before it is shown, not just after. Code reviews already kept their checks (#1145).
 - **Links to the student's other participations load the page.** On a student's page, clicking a course
   in "Has taken this course in other periods" changed the address but kept showing the old student until
   the page was reloaded. The pages load their data when they are opened, and React Router reused the open

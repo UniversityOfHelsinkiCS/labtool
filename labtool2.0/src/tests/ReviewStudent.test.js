@@ -1179,9 +1179,27 @@ describe('<ReviewStudent />', () => {
         const restoreChecks = vi.fn()
         storeLocally(5, 'feedback', 'test')
         storeLocally(5, 'checks', { 1: true })
-        renderReviewStudent({ ownProps: { ...ownProps, weekNumber: '5' }, weekNumber: '5', restoreChecks })
+        renderReviewStudent({
+          ownProps: { ...ownProps, weekNumber: '5' },
+          weekNumber: '5',
+          weekReview: { ...props.weekReview, draftLoaded: true },
+          restoreChecks
+        })
 
         expect(restoreChecks).toHaveBeenCalledWith('10011', { 1: true })
+      })
+
+      it('waits for the draft before restoring the checks kept in this browser', () => {
+        const restoreChecks = vi.fn()
+        storeLocally(5, 'checks', { 1: true })
+        renderReviewStudent({
+          ownProps: { ...ownProps, weekNumber: '5' },
+          weekNumber: '5',
+          weekReview: { ...props.weekReview, draftLoaded: false },
+          restoreChecks
+        })
+
+        expect(restoreChecks).not.toHaveBeenCalled()
       })
 
       it('tells when the unsaved changes were made', () => {

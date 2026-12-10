@@ -34,6 +34,7 @@ describe('weekReviewReducer', () => {
       data: {},
       draftData: {},
       draftCreatedAt: null,
+      draftLoaded: false,
       allowDraftLoad: true
     })
   })
@@ -128,6 +129,7 @@ describe('weekReviewReducer', () => {
       expect(newState.draftData).toEqual(draft.data)
       expect(newState.draftCreatedAt).toBe(draft.updatedAt)
       expect(newState.checks).toEqual({ 1: true })
+      expect(newState.draftLoaded).toBe(true)
     })
 
     it('does not overwrite restored checks', () => {
@@ -142,11 +144,15 @@ describe('weekReviewReducer', () => {
       const newState = reducer(state, { type: 'WEEKDRAFTS_GET_ONE_SUCCESS', response })
       expect(newState.draftData).toEqual({})
       expect(newState.draftCreatedAt).toBe(null)
+      expect(newState.draftLoaded).toBe(true)
     })
   })
 
-  it('WEEKDRAFTS_GET_ONE_FAILURE keeps the state', () => {
+  it('WEEKDRAFTS_GET_ONE_FAILURE keeps the state, but the draft is no longer awaited', () => {
     const state = withData()
-    expect(reducer(state, { type: 'WEEKDRAFTS_GET_ONE_FAILURE', response: new Error('x') })).toBe(state)
+    expect(reducer(state, { type: 'WEEKDRAFTS_GET_ONE_FAILURE', response: new Error('x') })).toEqual({
+      ...state,
+      draftLoaded: true
+    })
   })
 })
