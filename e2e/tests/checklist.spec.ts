@@ -80,6 +80,13 @@ test.describe.serial('checklists', () => {
     await expect(row.locator('i.check')).toBeVisible()
     await expect(page.locator('.checklistOutputPoints')).toHaveText('points: 3')
 
+    // the unsaved checks are kept in this browser like the texts, e.g. when the page is reloaded because
+    // the login has expired, also when the week has no saved review nor draft yet
+    await page.reload()
+    await expectNoLoader(page)
+    await expect(row.locator('i.check')).toBeVisible()
+    await expect(page.locator('.checklistOutputPoints')).toHaveText('points: 3')
+
     await page.getByRole('button', { name: /^Copy to review field/ }).click()
     await expect(page.getByRole('spinbutton')).toHaveValue('3')
     await expect(page.locator('textarea[name="comment"]')).toHaveValue(new RegExp(TEXT_WHEN_ON))

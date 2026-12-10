@@ -1175,6 +1175,15 @@ describe('<ReviewStudent />', () => {
         expect(notice()).toHaveTextContent('have not been saved yet')
       })
 
+      it('restores the checks kept for a week that has no saved review nor draft, e.g. after a reload', () => {
+        const restoreChecks = vi.fn()
+        storeLocally(5, 'feedback', 'test')
+        storeLocally(5, 'checks', { 1: true })
+        renderReviewStudent({ ownProps: { ...ownProps, weekNumber: '5' }, weekNumber: '5', restoreChecks })
+
+        expect(restoreChecks).toHaveBeenCalledWith('10011', { 1: true })
+      })
+
       it('tells when the unsaved changes were made', () => {
         storeLocally(1, 'points', '1')
         storeLocally(1, 'basedOn', VERSION)

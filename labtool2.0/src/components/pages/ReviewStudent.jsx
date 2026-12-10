@@ -410,6 +410,13 @@ export const ReviewStudent = props => {
       pstate.basedOn = savedVersion
       pstate.draftBasedOn = draftVersion
       setLoadedWeekData(true)
+    } else {
+      // no saved review nor draft yet: the checks kept in this browser, e.g. after the page was reloaded
+      // because the login had expired, are restored like the texts (the form shows those directly)
+      if (pstate.checks) {
+        props.restoreChecks(props.ownProps.studentInstance, pstate.checks)
+      }
+      setLoadedWeekData(true)
     }
   }
 
