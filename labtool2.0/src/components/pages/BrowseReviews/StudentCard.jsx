@@ -2,7 +2,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import { Button, Card, Icon, Label, Header, Popup } from 'semantic-ui-react'
 import { Link } from 'react-router-dom'
-import { createCourseIdWithYearAndTerm } from '../../../util/format'
+import { formatCourseName } from '../../../util/format'
 
 import RepoLink from '../../RepoLink'
 import TotalPoints from '../../TotalPoints'
@@ -50,12 +50,14 @@ export const StudentCard = ({
                 >
                   <Popup
                     content="click to see the details"
-                    trigger={<p>{createCourseIdWithYearAndTerm(participation.ohid, participation.start)}</p>}
+                    trigger={
+                      <p>{formatCourseName(participation.name, participation.ohid, participation.start)}</p>
+                    }
                   />
                 </Link>
               ) : (
                 <p className="noAccess" key={participation.id}>
-                  {createCourseIdWithYearAndTerm(participation.ohid, participation.start)}
+                  {formatCourseName(participation.name, participation.ohid, participation.start)}
                 </p>
               )
             )}
