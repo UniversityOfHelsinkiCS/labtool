@@ -2,7 +2,7 @@
 
 **Labtool** is a tool for grading programming projects at the Department of Computer Science, University of Helsinki.  
 
-Production in [https://study.cs.helsinki.fi/labtool/](https://study.cs.helsinki.fi/labtool/)
+Production is running on [https://study.cs.helsinki.fi/labtool/](https://study.cs.helsinki.fi/labtool/)
 
 We have continued work which was started by the previous group (Software Engineering Project, TKT20007) during spring and early summer semesters, 2018. They rewrote the entire codebase of Labtool in `Node.js` and `React`. Previously `Ruby on Rails` was used.
 
