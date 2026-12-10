@@ -48,35 +48,47 @@ if (USE_FAKE_LOGIN) {
  * The main component that shows the applications pages.
  * Defined at module level so that re-rendering App does not remount the page tree.
  */
-const Main = () => {
+export const Main = () => {
   return (
     <main>
       <Switch>
         <Route
           path={`/labtool/courses/:id`}
-          render={({ match, history }) => <CoursePage history={history} courseId={match.params.id} />}
+          render={({ match, history }) => (
+            <CoursePage key={match.url} history={history} courseId={match.params.id} />
+          )}
         />
         <Route exact path={`/labtool/courses`} render={({ history }) => <Courses history={history} />} />
         <Route
           path={`/labtool/courseregistration/:id`}
-          render={({ match, history }) => <RegisterPage history={history} courseId={match.params.id} />}
+          render={({ match, history }) => (
+            <RegisterPage key={match.url} history={history} courseId={match.params.id} />
+          )}
         />
         <Route
           path={`/labtool/browsereviews/:id/:si/`}
           render={({ match, history }) => (
-            <BrowseReviews history={history} courseId={match.params.id} studentInstance={match.params.si} />
+            <BrowseReviews
+              key={match.url}
+              history={history}
+              courseId={match.params.id}
+              studentInstance={match.params.si}
+            />
           )}
         />
         <Route path={`/labtool/email`} component={Email} />
         <Route
           path={`/labtool/massemail/:id`}
-          render={({ match, history }) => <MassEmailPage history={history} courseId={match.params.id} />}
+          render={({ match, history }) => (
+            <MassEmailPage key={match.url} history={history} courseId={match.params.id} />
+          )}
         />
         <Route path={`/labtool/registerPage`} component={RegisterPage} />
         <Route
           path={`/labtool/reviewstudent/:id/:si/:wk`}
           render={({ match, history }) => (
             <ReviewStudent
+              key={match.url}
               history={history}
               courseId={match.params.id}
               studentInstance={match.params.si}
@@ -88,6 +100,7 @@ const Main = () => {
           path={`/labtool/reviewstudentcr/:id/:si/:cr`}
           render={({ match, history }) => (
             <ReviewStudentCodeReview
+              key={match.url}
               history={history}
               courseId={match.params.id}
               studentInstance={match.params.si}
@@ -97,23 +110,25 @@ const Main = () => {
         />
         <Route
           path={`/labtool/ModifyCourseInstancePage/:id`}
-          render={({ match }) => <ModifyCourseInstancePage courseId={match.params.id} />}
+          render={({ match }) => <ModifyCourseInstancePage key={match.url} courseId={match.params.id} />}
         />
         <Route
           path={`/labtool/ModifyCourseInstanceStaff/:id`}
-          render={({ match }) => <ModifyCourseInstanceStaff courseId={match.params.id} />}
+          render={({ match }) => <ModifyCourseInstanceStaff key={match.url} courseId={match.params.id} />}
         />
         <Route
           path={'/labtool/ModifyCourseInstanceCodeReviews/:id'}
-          render={({ match }) => <ModifyCourseInstanceCodeReviews courseId={match.params.id} />}
+          render={({ match }) => (
+            <ModifyCourseInstanceCodeReviews key={match.url} courseId={match.params.id} />
+          )}
         />
         <Route
           path={'/labtool/ManageTags/:id'}
-          render={({ match }) => <ManageTags courseId={match.params.id} />}
+          render={({ match }) => <ManageTags key={match.url} courseId={match.params.id} />}
         />
         <Route
           path={'/labtool/checklist/:id/create'}
-          render={({ match }) => <CreateChecklist courseId={match.params.id} />}
+          render={({ match }) => <CreateChecklist key={match.url} courseId={match.params.id} />}
         />
         <Route path={'/labtool/courseimport'} render={() => <CourseImport />} />
         <Route path={`/labtool/admin`} component={AdminPage} />

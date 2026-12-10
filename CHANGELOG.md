@@ -3,6 +3,20 @@
 All notable changes to Labtool are recorded here, newest first. Each entry says what changed and
 why. Bugs that tests found but that are not fixed yet are listed under "Known bugs".
 
+## 2026-12-10
+
+### Fixed
+- **Links to the student's other participations load the page.** On a student's page, clicking a course
+  in "Has taken this course in other periods" changed the address but kept showing the old student until
+  the page was reloaded. The pages load their data when they are opened, and React Router reused the open
+  page for a new address of the same route. Every page with parameters in its address (course page,
+  student page, reviews, course settings, …) is now opened anew when the address changes, so this
+  happens nowhere, e.g. when moving between courses.
+- **The other participations are shown with the course's name.** They were shown as the course code
+  and a period guessed from the start date, which was often wrong (e.g. "TKT20019 2026 turn of the
+  year" for a course of period 1). They are now named like elsewhere in Labtool (the course
+  list, the course page), with the name of the course instance.
+
 ## 2026-11-11
 
 ### Added

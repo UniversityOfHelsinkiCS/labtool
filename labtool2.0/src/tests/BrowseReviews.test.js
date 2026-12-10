@@ -133,10 +133,9 @@ describe('<BrowseReviews />', () => {
     renderBrowseReviews({ studentInstanceToBeReviewed: studentWithOtherParticipation })
 
     expect(screen.getByText(/has taken this course in other periods/i)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /tkt20010 2016-2017 p\.iv/i })).toHaveAttribute(
-      'href',
-      '/labtool/browsereviews/TKT20010.2017.K.A.1/1'
-    )
+    expect(
+      screen.getByRole('link', { name: /tietorakenteet ja algoritmit \(spring, 2017\)/i })
+    ).toHaveAttribute('href', '/labtool/browsereviews/TKT20010.2017.K.A.1/1')
   })
 
   it('shows another participation without a link when the teacher lacks access', () => {
@@ -145,8 +144,10 @@ describe('<BrowseReviews />', () => {
       teacherInstance: [{ id: currentCourseId }]
     })
 
-    expect(screen.getByText(/tkt20010 2016-2017 p\.iv/i)).toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: /tkt20010 2016-2017 p\.iv/i })).not.toBeInTheDocument()
+    expect(screen.getByText(/tietorakenteet ja algoritmit \(spring, 2017\)/i)).toBeInTheDocument()
+    expect(
+      screen.queryByRole('link', { name: /tietorakenteet ja algoritmit \(spring, 2017\)/i })
+    ).not.toBeInTheDocument()
   })
 
   it('marks the student as dropped', async () => {
